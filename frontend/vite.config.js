@@ -8,13 +8,27 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [tailwindcss(), react(), devAiGateway(env)],
     define: {
-      'import.meta.env.VITE_FIREBASE_API_KEY': JSON.stringify(env.apiKey || env.VITE_FIREBASE_API_KEY || ''),
-      'import.meta.env.VITE_FIREBASE_AUTH_DOMAIN': JSON.stringify(env.authDomain || env.VITE_FIREBASE_AUTH_DOMAIN || ''),
-      'import.meta.env.VITE_FIREBASE_PROJECT_ID': JSON.stringify(env.projectId || env.VITE_FIREBASE_PROJECT_ID || ''),
-      'import.meta.env.VITE_FIREBASE_STORAGE_BUCKET': JSON.stringify(env.storageBucket || env.VITE_FIREBASE_STORAGE_BUCKET || ''),
-      'import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID': JSON.stringify(env.messagingSenderId || env.VITE_FIREBASE_MESSAGING_SENDER_ID || ''),
-      'import.meta.env.VITE_FIREBASE_APP_ID': JSON.stringify(env.appId || env.VITE_FIREBASE_APP_ID || ''),
-      'import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY': JSON.stringify(env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY || ''),
+      'import.meta.env.VITE_FIREBASE_API_KEY': JSON.stringify(
+        env.apiKey || env.VITE_FIREBASE_API_KEY || '',
+      ),
+      'import.meta.env.VITE_FIREBASE_AUTH_DOMAIN': JSON.stringify(
+        env.authDomain || env.VITE_FIREBASE_AUTH_DOMAIN || '',
+      ),
+      'import.meta.env.VITE_FIREBASE_PROJECT_ID': JSON.stringify(
+        env.projectId || env.VITE_FIREBASE_PROJECT_ID || '',
+      ),
+      'import.meta.env.VITE_FIREBASE_STORAGE_BUCKET': JSON.stringify(
+        env.storageBucket || env.VITE_FIREBASE_STORAGE_BUCKET || '',
+      ),
+      'import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID': JSON.stringify(
+        env.messagingSenderId || env.VITE_FIREBASE_MESSAGING_SENDER_ID || '',
+      ),
+      'import.meta.env.VITE_FIREBASE_APP_ID': JSON.stringify(
+        env.appId || env.VITE_FIREBASE_APP_ID || '',
+      ),
+      'import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY': JSON.stringify(
+        env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY || '',
+      ),
       'import.meta.env.VITE_AI_GATEWAY_URL': JSON.stringify(env.VITE_AI_GATEWAY_URL || ''),
     },
     build: {

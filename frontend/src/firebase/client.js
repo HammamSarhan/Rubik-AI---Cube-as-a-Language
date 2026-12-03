@@ -13,7 +13,7 @@ const config = {
   appId: env.VITE_FIREBASE_APP_ID,
 }
 export const firebaseReady = Boolean(config.apiKey && config.projectId && config.appId)
-export const app = firebaseReady ? (getApps()[0] || initializeApp(config)) : null
+export const app = firebaseReady ? getApps()[0] || initializeApp(config) : null
 const appCheckSiteKey = env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY
 const appCheckProvider = appCheckSiteKey
   ? new ReCaptchaEnterpriseProvider(appCheckSiteKey)

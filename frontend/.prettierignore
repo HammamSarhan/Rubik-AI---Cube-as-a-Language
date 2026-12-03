@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.firebase/
+.env
+.env.*
+public/
+package-lock.json
+# Generated upstream solver; retain the vendored implementation and license.
+src/cube/solverEngine.js
