@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/artworks/{artworkId} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.userId == userId
+        && request.resource.data.keys().hasAll(['title', 'imageBase64', 'cubeState', 'analysis', 'visualParameters', 'aiDescription', 'userId', 'createdAt'])
+        && request.resource.data.imageBase64 is string
+        && request.resource.data.imageBase64.size() < 950000
+        && request.resource.data.title is string
+        && request.resource.data.title.size() < 120;
+      allow update: if false;
+    }
+    match /users/{userId} { allow read, write: if request.auth != null && request.auth.uid == userId; }
+  }
+}
